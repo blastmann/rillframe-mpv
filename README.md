@@ -1,3 +1,17 @@
+# Rillframe / mpv
+
+mpv with two Windows CI script changes for the [Rillframe media runtime](https://github.com/blastmann/rillframe-media-runtime/blob/be76edb91a0a3e3dfcfd4da1fc354cfba9132204/build.sh). The recipe stages pinned dependencies before compilation and verifies the cppwinrt archive. This tree already contains the script edits. Do not apply them twice. No player engine code changed. See Copyright and upstream license files. The changes follow the respective upstream file terms. This repository distributes source only.
+
+[Upstream](https://github.com/mpv-player/mpv) commit `97f1d50712d2f1256a6a99a5031a91ba9804e65b`, tree `467aab04354e2ed94198c6c714e40cf5122f6b49`. The upstream branch is a single exact source snapshot without preceding history. This is an independent downstream repository.
+
+The main branch adds this guide and any archived material to `windows`. For exact build inputs use the source branches below. Inspect changes with `git diff origin/upstream..origin/windows`.
+
+| Source branch | Commit |
+| --- | --- |
+| windows | `498c54582e46053345c24a121a2a23ec4ad64abf` |
+
+---
+
 ![mpv logo](https://raw.githubusercontent.com/mpv-player/mpv.io/master/source/images/mpv-logo-128.png)
 
 # mpv
