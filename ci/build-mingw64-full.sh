@@ -30,7 +30,6 @@ group() { echo "::group::$1"; }
 endgroup() { echo "::endgroup::"; }
 
 group "Building FFmpeg"
-$gitclone https://github.com/FFmpeg/FFmpeg.git ffmpeg
 pushd ffmpeg
 # rav1e and librsvg bring their own Rust runtime, which clashes with subrandr's.
 ./configure --prefix="$FFBUILD_PREFIX" --pkg-config-flags="--static" \
@@ -47,7 +46,6 @@ popd
 endgroup
 
 group "Building LuaJIT"
-$gitclone -b v2.1 https://github.com/LuaJIT/LuaJIT.git
 pushd LuaJIT
 # Strip -ldl, not needed for Windows.
 sed -i "/^Libs\.private/d" etc/luajit.pc
@@ -60,7 +58,6 @@ popd
 endgroup
 
 group "Building libsixel"
-$gitclone https://github.com/saitoha/libsixel.git
 pushd libsixel
 ./configure --prefix="$FFBUILD_PREFIX" --host="$FFBUILD_TOOLCHAIN" --disable-shared \
             --disable-{img2sixel,sixel2png,python} --without-{jpeg,libcurl,png}
@@ -70,7 +67,6 @@ popd
 endgroup
 
 group "Building libarchive"
-$gitclone https://github.com/libarchive/libarchive.git
 mkdir -p libarchive/build
 pushd libarchive/build
 cmake -GNinja -DCMAKE_TOOLCHAIN_FILE="$FFBUILD_CMAKE_TOOLCHAIN" \
@@ -82,7 +78,6 @@ popd
 endgroup
 
 group "Building uchardet"
-$gitclone -b v0.0.8 https://gitlab.freedesktop.org/uchardet/uchardet.git
 mkdir -p uchardet/build
 pushd uchardet/build
 cmake -GNinja -DCMAKE_TOOLCHAIN_FILE="$FFBUILD_CMAKE_TOOLCHAIN" \
@@ -105,6 +100,7 @@ cppwinrt_ver=2.0.250303.1
 windows_rs_ver=73
 wget -q "https://github.com/microsoft/cppwinrt/archive/${cppwinrt_ver}.tar.gz" \
      -O "cppwinrt-$cppwinrt_ver.tar.gz"
+echo "da75b7047f4615a3db582ed8c75ee327f228b05bb47750621593594d2d0459e1  cppwinrt-$cppwinrt_ver.tar.gz" | sha256sum -c -
 tar -xzf "cppwinrt-$cppwinrt_ver.tar.gz"
 git clone --depth=1 --filter=blob:none --sparse -b "$windows_rs_ver" \
     https://github.com/microsoft/windows-rs.git
